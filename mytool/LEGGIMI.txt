@@ -1,0 +1,83 @@
+MYTOOL - guida rapida
+=====================
+
+USO BASE
+  mytool --version
+  mytool aiuto
+  mytool config                       apre il file da personalizzare
+  mytool aggiungi saluto Buongiorno {utente}!
+  mytool rimuovi saluto
+  mytool rinomina nuovonome           cambia il nome del comando
+  mytool plugin                       funzioni in Python
+  mytool shell                        modalita' interattiva
+
+
+DARE UNA FUNZIONE VERA A UN COMANDO
+  Ci sono 3 livelli, dal piu' facile al piu' potente.
+
+  1) AZIONI NEL FILE DI CONFIGURAZIONE (nessuna programmazione)
+     Apri il file con  mytool config  e scrivi sotto [comandi]:
+
+        search = cerca: https://www.google.com/search?q={q}
+        yt     = cerca: https://www.youtube.com/results?search_query={q}
+        sito   = apri: https://example.com
+        blocco = apri: notepad.exe          (Windows)
+        doc    = apri: C:\Users\Mario\Documenti
+        lista  = esegui: dir                (Windows)
+        lista  = esegui: ls -la             (Linux)
+
+     Poi:   mytool search gatti simpatici   -> apre il browser con la ricerca
+            mytool sito                     -> apre il sito
+     {q} = quello che scrivi dopo il comando, gia' pronto per un indirizzo web.
+     Per creare la stessa riga senza aprire il file (con le virgolette!):
+        mytool aggiungi search "cerca: https://www.google.com/search?q={q}"
+
+  2) PLUGIN IN PYTHON (per chi vuole una funzione vera)
+     - Scrivi  mytool plugin  per vedere la cartella e gli esempi (dado, trovafile).
+     - Un plugin e' un file .py nella cartella plugin: il NOME DEL FILE e' il
+       NOME DEL COMANDO. Esempio  saluta.py  ->  mytool saluta Mario
+
+           DESCRIZIONE = "Saluta qualcuno"
+           def esegui(argomenti):          # argomenti = parole scritte dopo il comando
+               nome = " ".join(argomenti) or "amico"
+               return "Ciao " + nome + "!"
+
+     - Funzionano i moduli standard di Python piu' comuni (random, json, math, re,
+       time, csv, urllib, shutil, hashlib...). Librerie esterne (pip) non sono
+       disponibili nell'eseguibile.
+     - Se un plugin ha un errore, il programma lo dice senza bloccarsi.
+
+  3) MODIFICARE mytool.py e ricostruire l'eseguibile (per programmatori)
+
+  Ordine di priorita': comandi base -> comandi del file config -> plugin.
+
+
+RINOMINARE IL COMANDO
+  Dal programma installato:
+        mytool rinomina ciao
+  Da quel momento scrivi  ciao --version  (il vecchio nome non funziona piu').
+  Viene spostata anche la configurazione, quindi non perdi nulla.
+  Vale per il nome nel terminale; il nome mostrato (riga "nome =" nel config)
+  si cambia a parte con  config.
+  Note: nomi solo con lettere, numeri, - e _ . Su Linux in /usr/local/bin serve:
+  sudo mytool rinomina ciao
+  Se poi vuoi disinstallare usa il NUOVO nome:  disinstalla_xxx ciao
+
+
+DOVE STA LA CONFIGURAZIONE
+  Windows   %APPDATA%\NOMECOMANDO\config.txt   (e cartella plugin accanto)
+  Linux     ~/.config/NOMECOMANDO/config.txt   (e cartella plugin accanto)
+
+
+COME OTTENERE L'ESEGUIBILE
+  Windows:  build_windows.bat [nome]     -> crea nome.exe
+  Linux:    ./build_linux.sh [nome]      -> crea ./nome
+  (PyInstaller crea l'eseguibile del sistema su cui gira. In alternativa carica
+   la cartella su GitHub: .github/workflows/build.yml li costruisce entrambi,
+   li trovi in "Actions" -> Artifacts.)
+
+COME INSTALLARLO
+  Windows:  installa_windows.bat [nome]  (nome.exe nella stessa cartella)
+  Linux:    ./installa_linux.sh [nome]   (./nome nella stessa cartella)
+  Poi riapri il terminale e scrivi:  nome --version
+  Rimozione: disinstalla_windows.bat [nome]  /  ./disinstalla_linux.sh [nome]
