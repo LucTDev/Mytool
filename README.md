@@ -1,5 +1,7 @@
 # 🛠️ MYTOOL
 
+> 🇮🇹 **Italiano** | 🇬🇧 [Read in English](README_EN.md)
+
 Un tool da terminale multipiattaforma (**Windows** e **Linux**) semplice, veloce e 100% personalizzabile senza dover programmare.
 
 ---
