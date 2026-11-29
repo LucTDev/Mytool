@@ -113,4 +113,4 @@ nome --version
 ---
 
 ## 📄 Licenza
-Distribuito sotto licenza **MIT**. Vedi il file `LICENSE` per maggiori informazioni.
+Distribuito sotto licenza **MIT**. Vedi il file [LICENSE](LICENSE) per maggiori informazioni.
